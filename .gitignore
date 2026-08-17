@@ -1,0 +1,9 @@
+node_modules/
+lib/
+*.tsbuildinfo
+.DS_Store
+*.log
+
+# 本地开发笔记（不入库）
+*.local.md
+NOTES.local.md

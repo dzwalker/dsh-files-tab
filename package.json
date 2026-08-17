@@ -1,0 +1,28 @@
+{
+  "name": "dsh-files-tab",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A DSH conversation 'Files' tab plugin: open, read (Markdown + TOC) and edit (Monaco) workspace files without leaving the chat.",
+  "license": "MIT",
+  "author": "dzwalker",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dzwalker/dsh-files-tab.git"
+  },
+  "scripts": {
+    "build": "pnpm run build:host && pnpm run build:client",
+    "build:host": "tsc -b tsconfig.host.json && tsdown --env.DSH_BUILD_FACE host",
+    "build:client": "tsc -b tsconfig.client.json && tsdown --env.DSH_BUILD_FACE client",
+    "typecheck": "tsc -b tsconfig.host.json && tsc -b tsconfig.client.json",
+    "clean": "rm -rf packages/*/lib packages/*/*.tsbuildinfo"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-typert-generator": "^0.1.0-rc.5",
+    "@types/node": "^22.0.0",
+    "lightningcss": "^1.27.0",
+    "tsdown": "^0.22.2",
+    "typescript": "^5.9.0"
+  },
+  "packageManager": "pnpm@11.7.0"
+}

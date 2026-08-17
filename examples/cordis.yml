@@ -1,0 +1,14 @@
+# DSH「文件」tab 装配示例 / DSH "Files" tab composition example.
+#
+# 用法 / Usage:
+#   dsh web --patch examples/cordis.yml
+# 或把下面的 insert 合并进你的 profile 的 cordis.patch.yml。
+# Or merge the insert block below into your profile's cordis.patch.yml.
+
+- insert:
+    # Host 半：提供 files 服务（readFile/saveFile/listDir/searchFiles）。
+    - id: files-host
+      name: '@dzwalker/dsh-host-files'
+    # Client 半：注册「文件」tab（声明 dsh.client，被 client-modules 扫描装配）。
+    - id: files
+      name: '@dzwalker/dsh-client-ui-files'
