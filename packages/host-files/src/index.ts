@@ -49,6 +49,7 @@ const EXT_MIME: Record<string, string> = {
   gif: 'image/gif',
   bmp: 'image/bmp',
   webp: 'image/webp',
+  avif: 'image/avif',
   tif: 'image/tiff',
   tiff: 'image/tiff',
   svg: 'image/svg+xml',

@@ -7,19 +7,21 @@
 ## 功能
 
 - 会话视图里的**「文件」tab**，多文档 **chip**（打开 / 切换 / 关闭，脏标记）。状态**按会话隔离**。
-- **两种打开方式**，按文件类型自动选择：
-  - **阅读** —— Markdown 渲染 + 可收起的**目录（TOC）**（`.md` / `.markdown` 默认）。
-  - **编辑** —— [Monaco](https://microsoft.github.io/monaco-editor/) 语法高亮；代码/其它文件的默认（且唯一）模式。Markdown 可在阅读/编辑间切换。
+- **打开方式**，按文件类型自动选择：
+  - **阅读** —— Markdown 渲染 + 可收起的**目录（TOC）**。目录支持**逐节点折叠/展开**与 `1 | 2 | 3 | a` **层级按钮**（展开到第 1/2/3 级，或 `a` 全部展开）；点击**直接跳转**（无滚动动画）。相对路径的**内联图片**（相对 Markdown 文件所在目录解析）从沙箱读出渲染。
+  - **编辑** —— [Monaco](https://microsoft.github.io/monaco-editor/) 语法高亮；代码/其它文本文件的默认（且唯一）模式。Markdown 可在阅读/编辑间切换。
+  - **预览** —— 二进制/富文件（图片、`pdf`、`csv`、视频）的统一预览。全程本地：字节经会话沙箱读出为 blob URL，不上传任何云端。PDF 用浏览器原生查看器，pdf.js worker 构建期内联以支持离线。
+- **外部改动检测**：已打开文件在磁盘上被改动（如被对话修改）时，工具条提示并提供一键**重新载入**（有未保存改动时给出冲突文案）；后台有更新的文档在 chip 上标记。
 - **工具条**：模式切换（分段控件）、保存（`Ctrl/Cmd+S`）、脏标记。
 - **打开文件弹窗**：以**目录树**（懒加载）浏览工作区，或输入**文件名搜索**；也可直接输入路径打开。
-- **沙箱感知**：读 / 写 / 列目录 / 搜索都按调用**会话的工作区 cwd** 解析，并遵循其沙箱策略。
+- **沙箱感知**：读 / 写 / 列目录 / 搜索 / 读字节都按调用**会话的工作区 cwd** 解析，并遵循其沙箱策略。
 - **主题自适应**（明 / 暗，走 DSH design token）+ **国际化**（English / 简体中文，跟随 DSH 语言设置）。
 
 ## 包结构
 
 | 包 | 半 | 说明 |
 | --- | --- | --- |
-| `@dzwalker/dsh-host-files` | Host | `files` 服务：`readFile` / `saveFile` / `listDir` / `searchFiles` Remote。 |
+| `@dzwalker/dsh-host-files` | Host | `files` 服务：`readFile` / `readBytes` / `saveFile` / `listDir` / `searchFiles` Remote。 |
 | `@dzwalker/dsh-client-ui-files` | Client | 浏览器端「文件」tab UI。 |
 
 ## 环境要求

@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import type { FileBrowser } from './index.ts'
+import type { FileBrowser, ReadImage } from './index.ts'
 import type { FilesKey } from './locales.ts'
 import { MonacoEditor } from './MonacoEditor.tsx'
 import { OpenFileDialog } from './OpenFileDialog.tsx'
@@ -24,6 +24,7 @@ const POLL_INTERVAL = 5000
 export interface FilesViewProps {
   store: EditorStore
   fileBrowser: (sessionId: string) => FileBrowser
+  readImage: ReadImage
   t: T
   // 标准 slot 注入的会话快照选择器，取当前 sessionId 供保存 Remote 的 agent lookup 用。
   useSession: <S>(selector: (snapshot: { sessionId: string }) => S) => S
@@ -62,7 +63,7 @@ const styles: Record<string, CSSProperties> = {
   },
 }
 
-export function FilesView({ store, fileBrowser, t, useSession }: FilesViewProps) {
+export function FilesView({ store, fileBrowser, readImage, t, useSession }: FilesViewProps) {
   const sessionId = useSession((s) => s.sessionId)
   const state = useSyncExternalStore(store.subscribe, () => store.getState(sessionId))
   const [status, setStatus] = useState('')
@@ -219,7 +220,12 @@ export function FilesView({ store, fileBrowser, t, useSession }: FilesViewProps)
         </div>
       ) : active.mode === 'read' ? (
         <div style={styles.editor}>
-          <ReadView content={active.content} t={t} />
+          <ReadView
+            content={active.content}
+            docPath={active.path}
+            loadImage={(src) => readImage(sessionId, src)}
+            t={t}
+          />
         </div>
       ) : (
         <MonacoEditor

@@ -65,8 +65,7 @@ const styles: Record<string, CSSProperties> = {
 export function Toolbar({ modes, mode, onModeChange, dirty, canSave, status, onSave, externallyChanged, conflict, onReload, t }: ToolbarProps) {
   const [saveHover, setSaveHover] = useState(false)
   const [reloadHover, setReloadHover] = useState(false)
-  const modeLabel = (m: EditorMode) =>
-    m === 'read' ? t('mode.read') : m === 'preview' ? t('mode.preview') : t('mode.edit')
+  const modeLabel = (m: EditorMode) => (m === 'read' ? t('mode.read') : t('mode.edit'))
 
   return (
     <div style={styles.bar}>

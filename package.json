@@ -1,7 +1,7 @@
 {
   "name": "dsh-files-tab",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A DSH conversation 'Files' tab plugin: open, read (Markdown + TOC) and edit (Monaco) workspace files without leaving the chat.",
   "license": "MIT",
   "author": "dzwalker",

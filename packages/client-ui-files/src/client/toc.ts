@@ -65,3 +65,15 @@ export function buildTocTree(headings: TocHeading[]): TocItem[] {
   }
   return root
 }
+
+/** 树的最大嵌套深度（root 项算第 1 层；空树为 0）。 */
+export function tocMaxDepth(items: TocItem[], depth = 1): number {
+  let max = 0
+  for (const item of items) {
+    max = Math.max(max, depth)
+    if (item.children.length > 0) {
+      max = Math.max(max, tocMaxDepth(item.children, depth + 1))
+    }
+  }
+  return max
+}

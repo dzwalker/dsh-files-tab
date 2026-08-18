@@ -1,7 +1,7 @@
 {
   "name": "@dzwalker/dsh-host-files",
   "description": "Host half of the DSH Files tab: readFile/saveFile/listDir/searchFiles Remote over the session workspace sandbox.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "license": "MIT",
   "author": "dzwalker",

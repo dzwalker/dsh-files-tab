@@ -7,19 +7,21 @@ A [DeepSeek Harness (DSH)](https://github.com/deepseek-ai/deepseek-harness) plug
 ## Features
 
 - **Files tab** in the conversation view, with multi-document **chips** (open / switch / close, dirty marker). State is **per session**.
-- **Two open modes**, chosen by file type:
-  - **Read** — Markdown rendered with a collapsible **table of contents** (default for `.md` / `.markdown`).
-  - **Edit** — [Monaco](https://microsoft.github.io/monaco-editor/) with syntax highlighting; the default (and only mode) for code / other files. Markdown can switch between Read and Edit.
+- **Open modes**, chosen by file type:
+  - **Read** — Markdown rendered with a collapsible **table of contents**. The TOC supports per-node expand/collapse and a `1 | 2 | 3 | a` level bar (expand to a given depth, or all); clicks jump instantly. **Inline images** for relative paths (resolved against the Markdown file's directory) render from the sandbox.
+  - **Edit** — [Monaco](https://microsoft.github.io/monaco-editor/) with syntax highlighting; the default (and only mode) for code / other text files. Markdown can switch between Read and Edit.
+  - **Preview** — unified viewer for binary / rich files (images, `pdf`, `csv`, video). Fully local: bytes are read through the session sandbox into a blob URL, nothing is uploaded. PDF uses the browser's native viewer with the pdf.js worker inlined for offline use.
+- **External-change detection**: if an open file changes on disk (e.g. edited by the conversation), the toolbar shows a hint with one-click **Reload** (conflict wording when you have unsaved edits); a badge marks changed background documents.
 - **Toolbar**: mode switch (segmented control), Save (`Ctrl/Cmd+S`) with a dirty indicator.
 - **Open file dialog**: browse the workspace as a lazy-loaded **directory tree**, or type to **search by filename**; type a path to open it directly.
-- **Sandbox-aware**: read / write / list / search resolve against the calling **session's workspace cwd** and honor its sandbox policy.
+- **Sandbox-aware**: read / write / list / search / read-bytes resolve against the calling **session's workspace cwd** and honor its sandbox policy.
 - **Theme-adaptive** (light / dark, via DSH design tokens) and **i18n** (English / 简体中文, follows the DSH language setting).
 
 ## Packages
 
 | Package | Half | Description |
 | --- | --- | --- |
-| `@dzwalker/dsh-host-files` | Host | `files` service: `readFile` / `saveFile` / `listDir` / `searchFiles` Remote. |
+| `@dzwalker/dsh-host-files` | Host | `files` service: `readFile` / `readBytes` / `saveFile` / `listDir` / `searchFiles` Remote. |
 | `@dzwalker/dsh-client-ui-files` | Client | The browser **Files** tab UI. |
 
 ## Requirements

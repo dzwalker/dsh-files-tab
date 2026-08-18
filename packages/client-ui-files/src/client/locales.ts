@@ -6,9 +6,6 @@ export type FilesKey =
   | 'tab'
   | 'mode.read'
   | 'mode.edit'
-  | 'mode.preview'
-  | 'preview.loading'
-  | 'preview.truncated'
   | 'save'
   | 'saving'
   | 'saved'
@@ -29,6 +26,15 @@ export type FilesKey =
   | 'toc'
   | 'tocCollapse'
   | 'tocExpand'
+  | 'tocNodeCollapse'
+  | 'tocNodeExpand'
+  | 'tocLevelGroup'
+  | 'tocLevelTo'
+  | 'tocLevelAll'
+  | 'imageLoading'
+  | 'imageFailed'
+  | 'preview.loading'
+  | 'preview.truncated'
   | 'dialog.aria'
   | 'dialog.placeholder'
   | 'dialog.searching'
@@ -50,9 +56,6 @@ export const zh: Record<FilesKey, string> = {
   tab: '文件',
   'mode.read': '阅读',
   'mode.edit': '编辑',
-  'mode.preview': '预览',
-  'preview.loading': '正在加载预览…',
-  'preview.truncated': '文件较大，仅预览前一部分内容',
   save: '保存',
   saving: '保存中 …',
   saved: '已保存',
@@ -73,6 +76,15 @@ export const zh: Record<FilesKey, string> = {
   toc: '目录',
   tocCollapse: '收起目录',
   tocExpand: '展开目录',
+  tocNodeCollapse: '折叠',
+  tocNodeExpand: '展开',
+  tocLevelGroup: '目录层级',
+  tocLevelTo: '展开到第 {n} 级',
+  tocLevelAll: '全部展开',
+  imageLoading: '图片加载中…',
+  imageFailed: '图片加载失败：{alt}',
+  'preview.loading': '正在加载预览…',
+  'preview.truncated': '文件较大，仅预览前一部分内容',
   'dialog.aria': '打开文件',
   'dialog.placeholder': '输入路径直接打开，或输入文件名搜索…',
   'dialog.searching': '搜索中…',
@@ -89,9 +101,6 @@ export const en: Record<FilesKey, string> = {
   tab: 'Files',
   'mode.read': 'Read',
   'mode.edit': 'Edit',
-  'mode.preview': 'Preview',
-  'preview.loading': 'Loading preview…',
-  'preview.truncated': 'Large file; previewing the first part only',
   save: 'Save',
   saving: 'Saving …',
   saved: 'Saved',
@@ -112,6 +121,15 @@ export const en: Record<FilesKey, string> = {
   toc: 'Outline',
   tocCollapse: 'Collapse outline',
   tocExpand: 'Expand outline',
+  tocNodeCollapse: 'Collapse',
+  tocNodeExpand: 'Expand',
+  tocLevelGroup: 'Outline levels',
+  tocLevelTo: 'Expand to level {n}',
+  tocLevelAll: 'Expand all',
+  imageLoading: 'Loading image…',
+  imageFailed: 'Image failed to load: {alt}',
+  'preview.loading': 'Loading preview…',
+  'preview.truncated': 'Large file; previewing the first part only',
   'dialog.aria': 'Open file',
   'dialog.placeholder': 'Type a path to open, or a filename to search…',
   'dialog.searching': 'Searching…',

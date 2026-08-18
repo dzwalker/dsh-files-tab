@@ -1,7 +1,7 @@
 {
   "name": "@dzwalker/dsh-client-ui-files",
   "description": "DSH conversation 'Files' tab: multi-document chips, Markdown read (TOC) / edit (Monaco) modes, workspace open dialog, session-scoped, themed, i18n.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "license": "MIT",
   "author": "dzwalker",

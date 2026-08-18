@@ -35,6 +35,9 @@ export interface FileBrowser {
   searchFiles(query: string): Promise<{ files: string[]; truncated: boolean }>
 }
 
+/** 读取图片字节（base64 + mime），供阅读视图内联渲染 md 相对路径图片。 */
+export type ReadImage = (sessionId: string, path: string) => Promise<{ base64: string; mime: string }>
+
 export const inject = ['slots', 'remote', 'locale'] as const
 
 export async function apply(ctx: ClientContext): Promise<() => Promise<void>> {
@@ -64,6 +67,12 @@ export async function apply(ctx: ClientContext): Promise<() => Promise<void>> {
     const result = await getRemote().readBytes(sessionId, { path })
     if (!result.ok) throw new Error(`readBytes failed: ${result.error.message}`)
     return result.value
+  }
+
+  // 读图片字节（供阅读视图内联渲染 md 相对路径图片）。
+  const readImage: ReadImage = async (sessionId, path) => {
+    const res = await readBytes(sessionId, path)
+    return { base64: res.base64, mime: res.mime }
   }
 
   // 会话作用域的文件浏览器工厂：FilesView 传入 sessionId 得到 dialog 用的能力。
@@ -103,7 +112,7 @@ export async function apply(ctx: ClientContext): Promise<() => Promise<void>> {
         order: 20,
         label: () => t('tab'),
         locale: NS,
-        inject: () => ({ store, fileBrowser, t }),
+        inject: () => ({ store, fileBrowser, readImage, t }),
       },
       FilesView,
     ),
