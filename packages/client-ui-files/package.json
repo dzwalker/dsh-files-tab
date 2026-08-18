@@ -46,6 +46,7 @@
     "watch": "tsdown --env.DSH_BUILD_FACE client --watch"
   },
   "dependencies": {
+    "@cyntler/react-doc-viewer": "^1.17.1",
     "monaco-editor": "^0.52.2"
   },
   "peerDependencies": {

@@ -12,6 +12,20 @@ export interface EditorFile {
   content: string
 }
 
+/** 二进制读取入参：path + 可选大小上限（超限则截断并置 truncated）。 */
+export interface EditorReadBytesArgs {
+  path: string
+  maxBytes?: number
+}
+
+/** 二进制读取结果：base64 编码内容 + MIME + 是否被 maxBytes 截断。 */
+export interface EditorBytesResult {
+  path: string
+  base64: string
+  mime: string
+  truncated: boolean
+}
+
 export interface EditorSaveResult {
   path: string
   ok: boolean

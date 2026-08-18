@@ -6,16 +6,20 @@
  * 「打开文件」弹窗（OpenFileDialog）作为浮层覆盖在本视图内。
  */
 
-import { useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import type { FileBrowser } from './index.ts'
 import type { FilesKey } from './locales.ts'
 import { MonacoEditor } from './MonacoEditor.tsx'
 import { OpenFileDialog } from './OpenFileDialog.tsx'
+import { PreviewView } from './PreviewView.tsx'
 import { ReadView } from './ReadView.tsx'
 import { Toolbar } from './Toolbar.tsx'
 import { modesForPath, type EditorMode, type EditorStore } from './store.ts'
 
 export type T = (key: FilesKey, params?: Record<string, unknown>) => string
+
+/** 轮询当前激活文档外部变更的周期（ms）。 */
+const POLL_INTERVAL = 5000
 
 export interface FilesViewProps {
   store: EditorStore
@@ -76,6 +80,43 @@ export function FilesView({ store, fileBrowser, t, useSession }: FilesViewProps)
     })
   }
 
+  function reload() {
+    if (!active) return
+    store.reload(sessionId, active.path).then(() => {
+      setStatus(t('stale.reloaded'))
+    })
+  }
+
+  // 周期性轮询当前激活文档；页面隐藏时暂停，避免后台空转。
+  useEffect(() => {
+    if (!state.activePath) return
+    const path = state.activePath
+    // 激活切换时立即检查一次。
+    void store.checkStale(sessionId, path)
+    const id = window.setInterval(() => {
+      if (document.hidden) return
+      void store.checkStale(sessionId, path)
+    }, POLL_INTERVAL)
+    return () => window.clearInterval(id)
+  }, [sessionId, state.activePath, store])
+
+  // 重新可见 / 聚焦时，对全部已打开文档各检查一次（用户主动时刻）。
+  useEffect(() => {
+    const checkAll = () => {
+      if (document.hidden) return
+      for (const d of store.getState(sessionId).docs) void store.checkStale(sessionId, d.path)
+    }
+    const onVisible = () => {
+      if (!document.hidden) checkAll()
+    }
+    window.addEventListener('focus', checkAll)
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      window.removeEventListener('focus', checkAll)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [sessionId, store])
+
   const dialog = dialogOpen ? (
     <OpenFileDialog
       browser={fileBrowser(sessionId)}
@@ -117,7 +158,11 @@ export function FilesView({ store, fileBrowser, t, useSession }: FilesViewProps)
               title={doc.path}
               style={{ ...styles.chip, ...(isActive ? styles.chipActive : {}) }}
             >
-              {doc.error ? '⚠ ' : ''}{doc.dirty ? '● ' : ''}
+              {doc.error ? '⚠ ' : ''}
+              {doc.externallyChanged ? (
+                <span aria-label={t('stale.badge')} title={t('stale.badge')} style={{ color: 'var(--dsw-alias-state-warn-primary)' }}>⟳ </span>
+              ) : ''}
+              {doc.dirty ? '● ' : ''}
               <span>{doc.basename}</span>
               <span
                 role="button"
@@ -147,6 +192,9 @@ export function FilesView({ store, fileBrowser, t, useSession }: FilesViewProps)
           canSave={active.mode === 'edit'}
           status={status}
           onSave={save}
+          externallyChanged={active.externallyChanged}
+          conflict={active.dirty && active.externallyChanged}
+          onReload={reload}
           t={t}
         />
       )}
@@ -154,6 +202,20 @@ export function FilesView({ store, fileBrowser, t, useSession }: FilesViewProps)
       {!active || active.error ? (
         <div style={styles.empty}>
           {active?.error ? t('readFailed', { msg: active.error }) : t('pickPrompt')}
+        </div>
+      ) : active.mode === 'preview' ? (
+        <div style={styles.editor}>
+          {active.blobUrl ? (
+            <PreviewView
+              uri={active.blobUrl}
+              fileName={active.basename}
+              mime={active.mime}
+              truncated={active.truncated}
+              t={t}
+            />
+          ) : (
+            <div style={styles.empty}>{t('preview.loading')}</div>
+          )}
         </div>
       ) : active.mode === 'read' ? (
         <div style={styles.editor}>

@@ -6,10 +6,18 @@ export type FilesKey =
   | 'tab'
   | 'mode.read'
   | 'mode.edit'
+  | 'mode.preview'
+  | 'preview.loading'
+  | 'preview.truncated'
   | 'save'
   | 'saving'
   | 'saved'
   | 'dirty'
+  | 'stale.hint'
+  | 'stale.conflict'
+  | 'stale.reload'
+  | 'stale.reloaded'
+  | 'stale.badge'
   | 'savedAt'
   | 'saveFailed'
   | 'readFailed'
@@ -42,10 +50,18 @@ export const zh: Record<FilesKey, string> = {
   tab: '文件',
   'mode.read': '阅读',
   'mode.edit': '编辑',
+  'mode.preview': '预览',
+  'preview.loading': '正在加载预览…',
+  'preview.truncated': '文件较大，仅预览前一部分内容',
   save: '保存',
   saving: '保存中 …',
   saved: '已保存',
   dirty: '有未保存改动',
+  'stale.hint': '文件已更新',
+  'stale.conflict': '文件已更新，本地有未保存改动',
+  'stale.reload': '重新载入',
+  'stale.reloaded': '已载入最新内容',
+  'stale.badge': '文件有更新',
   savedAt: '已保存 {path}',
   saveFailed: '保存失败: {msg}',
   readFailed: '读取失败：{msg}',
@@ -73,10 +89,18 @@ export const en: Record<FilesKey, string> = {
   tab: 'Files',
   'mode.read': 'Read',
   'mode.edit': 'Edit',
+  'mode.preview': 'Preview',
+  'preview.loading': 'Loading preview…',
+  'preview.truncated': 'Large file; previewing the first part only',
   save: 'Save',
   saving: 'Saving …',
   saved: 'Saved',
   dirty: 'Unsaved changes',
+  'stale.hint': 'File changed on disk',
+  'stale.conflict': 'File changed on disk; you have unsaved edits',
+  'stale.reload': 'Reload',
+  'stale.reloaded': 'Loaded latest content',
+  'stale.badge': 'Updated on disk',
   savedAt: 'Saved {path}',
   saveFailed: 'Save failed: {msg}',
   readFailed: 'Read failed: {msg}',

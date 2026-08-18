@@ -64,7 +64,6 @@ pnpm add @dzwalker/dsh-host-files @dzwalker/dsh-client-ui-files
 ## 路线图
 
 - 在对话里点击文件路径 / 产物文件名，在「文件」tab 打开（依赖 `@deepseek-ai/dsh-client-ui-conversation` 上游提供 `openFile` 扩展点）。
-- 可选的 Monaco 语言 worker，提供 IntelliSense / 校验（默认关闭的取舍原因见[已知限制](#已知限制)）。
 
 ## 从源码构建
 

@@ -15,11 +15,13 @@ import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 // Typert 生成的 ./typert / ./remote 产物运行时 import Zod。
 import type {} from 'zod'
 import type {
+  EditorBytesResult,
   EditorDirEntry,
   EditorFile,
   EditorListArgs,
   EditorListResult,
   EditorReadArgs,
+  EditorReadBytesArgs,
   EditorSaveArgs,
   EditorSaveResult,
   EditorSearchArgs,
@@ -35,6 +37,34 @@ const IGNORE_DIRS = new Set([
 ])
 
 const DEFAULT_SEARCH_LIMIT = 500
+
+/** 二进制预览默认大小上限（25MB）。 */
+const DEFAULT_READ_BYTES_LIMIT = 25 * 1024 * 1024
+
+/** 扩展名 → MIME（供前端 blob 预览；未知回落 application/octet-stream）。 */
+const EXT_MIME: Record<string, string> = {
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  gif: 'image/gif',
+  bmp: 'image/bmp',
+  webp: 'image/webp',
+  tif: 'image/tiff',
+  tiff: 'image/tiff',
+  svg: 'image/svg+xml',
+  ico: 'image/x-icon',
+  pdf: 'application/pdf',
+  csv: 'text/csv',
+  mp4: 'video/mp4',
+  webm: 'video/webm',
+  ogg: 'video/ogg',
+  mov: 'video/quicktime',
+}
+
+function mimeForPath(path: string): string {
+  const ext = path.split('.').pop()?.toLowerCase() ?? ''
+  return EXT_MIME[ext] ?? 'application/octet-stream'
+}
 
 /** Host service exposing file ops to the browser half. */
 export class FilesService extends TypertRemoteService {
@@ -52,6 +82,21 @@ export class FilesService extends TypertRemoteService {
       : await this.ctx.fs.resolve(args.path, cwd ? { cwd } : {})
     const content = await this.ctx.fs.readText(target)
     return { path: args.path, content }
+  }
+
+  @Remote('readBytes')
+  async readBytes(agent: Agent, args: EditorReadBytesArgs): Promise<EditorBytesResult> {
+    const cwd = agent.session.header.cwd
+    const target = args.path.startsWith('/')
+      ? await this.ctx.fs.resolve(args.path)
+      : await this.ctx.fs.resolve(args.path, cwd ? { cwd } : {})
+    const limit = args.maxBytes && args.maxBytes > 0 ? args.maxBytes : DEFAULT_READ_BYTES_LIMIT
+    // 多读 1 字节以判断是否被截断。
+    const bytes = await this.ctx.fs.readBytes(target, undefined, limit + 1)
+    const truncated = bytes.length > limit
+    const slice = truncated ? bytes.subarray(0, limit) : bytes
+    const base64 = Buffer.from(slice).toString('base64')
+    return { path: args.path, base64, mime: mimeForPath(args.path), truncated }
   }
 
   @Remote('saveFile')

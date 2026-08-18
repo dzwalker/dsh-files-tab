@@ -64,7 +64,6 @@ Restart the web server. A **Files** tab appears next to Chat / Trajectory.
 ## Roadmap
 
 - Click a file path / artifact name in the conversation to open it in the Files tab (pending an upstream `openFile` extension point in `@deepseek-ai/dsh-client-ui-conversation`).
-- Optional Monaco language workers for IntelliSense / diagnostics (see [Known limitations](#known-limitations) for the trade-off and why they are off by default).
 
 ## Building from source
 

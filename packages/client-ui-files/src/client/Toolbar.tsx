@@ -16,6 +16,9 @@ export interface ToolbarProps {
   canSave: boolean
   status: string
   onSave: () => void
+  externallyChanged: boolean
+  conflict: boolean
+  onReload: () => void
   t: (key: FilesKey, params?: Record<string, unknown>) => string
 }
 
@@ -43,11 +46,27 @@ const styles: Record<string, CSSProperties> = {
   saveBtnHover: { background: 'var(--dsw-alias-button-primary-hover)' },
   saveBtnDisabled: { opacity: 0.4, cursor: 'not-allowed' },
   status: { fontSize: 12, color: 'var(--dsw-alias-label-tertiary)' },
+  stalePill: {
+    display: 'inline-flex', alignItems: 'center', gap: 8, height: 30, padding: '0 6px 0 12px',
+    borderRadius: 15, fontSize: 12, lineHeight: '30px',
+    color: 'var(--dsw-alias-state-warn-primary)',
+    background: 'color-mix(in srgb, var(--dsw-alias-state-warn-primary) 12%, transparent)',
+    borderWidth: 1, borderStyle: 'solid',
+    borderColor: 'color-mix(in srgb, var(--dsw-alias-state-warn-primary) 45%, transparent)',
+  },
+  staleIcon: { fontSize: 13, lineHeight: '30px' },
+  staleReload: {
+    border: 'none', cursor: 'pointer', fontSize: 12, fontWeight: 600, height: 24, padding: '0 12px',
+    borderRadius: 12, color: 'var(--dsw-alias-label-primary-foreground)',
+    background: 'var(--dsw-alias-state-warn-primary)', transition: 'opacity 0.12s',
+  },
 }
 
-export function Toolbar({ modes, mode, onModeChange, dirty, canSave, status, onSave, t }: ToolbarProps) {
+export function Toolbar({ modes, mode, onModeChange, dirty, canSave, status, onSave, externallyChanged, conflict, onReload, t }: ToolbarProps) {
   const [saveHover, setSaveHover] = useState(false)
-  const modeLabel = (m: EditorMode) => (m === 'read' ? t('mode.read') : t('mode.edit'))
+  const [reloadHover, setReloadHover] = useState(false)
+  const modeLabel = (m: EditorMode) =>
+    m === 'read' ? t('mode.read') : m === 'preview' ? t('mode.preview') : t('mode.edit')
 
   return (
     <div style={styles.bar}>
@@ -69,6 +88,22 @@ export function Toolbar({ modes, mode, onModeChange, dirty, canSave, status, onS
               </button>
             )
           })}
+        </div>
+      )}
+
+      {externallyChanged && (
+        <div style={styles.stalePill} role="status">
+          <span style={styles.staleIcon} aria-hidden="true">⟳</span>
+          <span>{conflict ? t('stale.conflict') : t('stale.hint')}</span>
+          <button
+            type="button"
+            onClick={onReload}
+            onMouseEnter={() => setReloadHover(true)}
+            onMouseLeave={() => setReloadHover(false)}
+            style={{ ...styles.staleReload, ...(reloadHover ? { opacity: 0.85 } : {}) }}
+          >
+            {t('stale.reload')}
+          </button>
         </div>
       )}
 

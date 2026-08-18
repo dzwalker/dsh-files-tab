@@ -21,6 +21,7 @@
     "@deepseek-ai/dsh-typert-generator": "^0.1.0-rc.5",
     "@types/node": "^22.0.0",
     "lightningcss": "^1.27.0",
+    "pdfjs-dist": "4.3.136",
     "tsdown": "^0.22.2",
     "typescript": "^5.9.0"
   },
