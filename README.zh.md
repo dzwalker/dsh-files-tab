@@ -64,8 +64,7 @@ pnpm add @dzwalker/dsh-host-files @dzwalker/dsh-client-ui-files
 ## 路线图
 
 - 在对话里点击文件路径 / 产物文件名，在「文件」tab 打开（依赖 `@deepseek-ai/dsh-client-ui-conversation` 上游提供 `openFile` 扩展点）。
-- 可选的 Monaco 语言 worker。
-- Markdown 分栏预览（阅读 + 编辑并排）。
+- 可选的 Monaco 语言 worker，提供 IntelliSense / 校验（默认关闭的取舍原因见[已知限制](#已知限制)）。
 
 ## 从源码构建
 
@@ -82,12 +81,19 @@ monorepo 时生成器会静默产出空的 Remote 产物，所以在本仓库单
 加进一个 DSH monorepo 检出，跑 monorepo 的 `build:lib:host` / `build:lib:client`，再把生成的
 `lib/` 从本仓库发布。**本仓库是源码与发布主场**，monorepo 只是构建宿主。
 
-单独对源码做类型检查仍然可用：
+本仓库的构建脚本按包分别跑 `tsdown`（`build:host` / `build:client`），结构是对的；
+脱离 monorepo 时唯一缺的就是生成的 Host Typert 契约。
+
+单独**类型检查**在 Host Typert 契约存在后可用——因为 Client 半 import
+`@dzwalker/dsh-host-files/remote`（即 `lib/typert.remote-client.d.ts`）。所以要么：
 
 ```sh
 pnpm install
-pnpm run typecheck
+pnpm run build:host   # 产出 lib/index.js（Typert 契约只有在 monorepo 内才会生成）
+pnpm run typecheck    # 只要 lib/typert.remote-client.d.ts 在位就通过
 ```
+
+要么先把预构建的 Host `lib/`（比如从某个 release 拷来）放到位，再 `pnpm run typecheck`。
 
 ## 许可
 

@@ -42,8 +42,8 @@
     }
   },
   "scripts": {
-    "bundle": "tsdown",
-    "watch": "tsdown --watch"
+    "bundle": "tsdown --env.DSH_BUILD_FACE client",
+    "watch": "tsdown --env.DSH_BUILD_FACE client --watch"
   },
   "dependencies": {
     "monaco-editor": "^0.52.2"

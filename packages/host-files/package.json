@@ -35,6 +35,9 @@
     },
     "./package.json": "./package.json"
   },
+  "scripts": {
+    "bundle": "tsdown --env.DSH_BUILD_FACE host"
+  },
   "dependencies": {
     "zod": "^4.4.3"
   },

@@ -64,8 +64,7 @@ Restart the web server. A **Files** tab appears next to Chat / Trajectory.
 ## Roadmap
 
 - Click a file path / artifact name in the conversation to open it in the Files tab (pending an upstream `openFile` extension point in `@deepseek-ai/dsh-client-ui-conversation`).
-- Optional Monaco language workers.
-- Markdown split preview (read + edit side by side).
+- Optional Monaco language workers for IntelliSense / diagnostics (see [Known limitations](#known-limitations) for the trade-off and why they are off by default).
 
 ## Building from source
 
@@ -85,12 +84,20 @@ adding these two packages to a DSH monorepo checkout as workspace packages and r
 monorepo's `build:lib:host` / `build:lib:client`, then publishing the resulting `lib/` from
 here. This repository is the **source and release home**; the monorepo is only the build host.
 
-Type-checking the sources standalone still works:
+The build scripts here run `tsdown` per package (`build:host` / `build:client`), which is the
+correct structure; the only missing piece out of tree is the generated Host Typert contracts.
+
+Standalone **type-checking** works once the Host Typert contracts exist, because the Client
+half imports `@dzwalker/dsh-host-files/remote` (`lib/typert.remote-client.d.ts`). So either:
 
 ```sh
 pnpm install
-pnpm run typecheck
+pnpm run build:host   # emits lib/index.js (Typert contracts only emit inside the monorepo)
+pnpm run typecheck    # passes once lib/typert.remote-client.d.ts is present
 ```
+
+or drop the prebuilt Host `lib/` (e.g. copied from a release) in place first, then
+`pnpm run typecheck`.
 
 ## License
 

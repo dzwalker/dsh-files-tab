@@ -12,8 +12,8 @@
   },
   "scripts": {
     "build": "pnpm run build:host && pnpm run build:client",
-    "build:host": "tsc -b tsconfig.host.json && tsdown --env.DSH_BUILD_FACE host",
-    "build:client": "tsc -b tsconfig.client.json && tsdown --env.DSH_BUILD_FACE client",
+    "build:host": "tsc -b tsconfig.host.json && pnpm --filter @dzwalker/dsh-host-files run bundle",
+    "build:client": "tsc -b tsconfig.client.json && pnpm --filter @dzwalker/dsh-client-ui-files run bundle",
     "typecheck": "tsc -b tsconfig.host.json && tsc -b tsconfig.client.json",
     "clean": "rm -rf packages/*/lib packages/*/*.tsbuildinfo"
   },
